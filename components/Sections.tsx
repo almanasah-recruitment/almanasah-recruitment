@@ -4,6 +4,7 @@ import { contact, countries, faqs, features, services, steps, testimonials } fro
 import { Container, PrimaryButton, SectionHeading } from "@/components/ui";
 import { MotionSection, reveal } from "@/components/Motion";
 import FAQAccordion from "@/components/FAQAccordion";
+import CountryWhatsApp from "@/components/CountryWhatsApp";
 import WhatsAppLink from "@/components/WhatsAppLink";
 
 const officeMapEmbedUrl =
@@ -131,15 +132,10 @@ export function StepsTimeline() {
   );
 }
 
-export function CountriesSection({
-  compact = false, adLanding = false
-}: { compact?: boolean; adLanding?: boolean }) {
-  const measured = adLanding && compact && process.env.VERCEL_ENV === "production";
+export function CountriesSection({ compact = false }: { compact?: boolean }) {
   const buttonStyle = "mt-2 inline-flex min-h-11 w-full max-w-[17rem] items-center justify-center gap-2 rounded-full bg-gold-200 px-2 text-sm font-black text-ink-950 transition hover:-translate-y-0.5 hover:bg-gold-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:mt-5 md:min-h-12 md:text-base";
   const buildCountryWhatsAppUrl = (countryName: string) => {
-    const message = adLanding
-      ? `السلام عليكم، أرغب في الاطلاع على السير الذاتية المتاحة للاستقدام من ${countryName}.`
-      : `مرحبًا، أريد طلب استقدام\nالجنسية: ${countryName}`;
+    const message = `مرحبًا، أريد طلب استقدام\nالجنسية: ${countryName}`;
     return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
   };
 
@@ -149,11 +145,6 @@ export function CountriesSection({
         {!compact && (
           <SectionHeading eyebrow="دول الاستقدام" title="السير الذاتية المتاحة"
             body="اختر الدولة لطلب السير الذاتية عبر واتساب." />
-        )}
-        {measured && (
-          <p id="ad-notice" className="mx-auto mb-3 max-w-3xl text-center text-xs leading-6 text-ink-900 md:text-sm">
-            باختيار «اطلب السير الذاتية» توافق على استخدام رقم الطلب لقياس وصول رسالتك عبر Google Ads.
-          </p>
         )}
         <div className={`mx-auto grid max-w-6xl gap-3 md:grid-cols-3 md:gap-5 ${compact ? "" : "mt-8"}`}>
           {countries.map(country => (
@@ -168,25 +159,8 @@ export function CountriesSection({
                 <span className="mt-1 hidden text-xs font-black uppercase tracking-wide text-ink-800 md:block" lang="en">{country.en}</span>
                 <p className="mt-0.5 text-xs font-bold leading-6 text-ink-900 md:mt-3 md:text-base">مدة الوصول {country.duration}</p>
                 <p className="hidden text-sm leading-7 text-ink-800 md:block">التعاقد والدفع عن طريق مساند</p>
-                {measured ? (
-                  <form method="post" action="/api/country-order" target="_blank" rel="noopener" className="w-full">
-                    <input type="hidden" name="country" value={country.code} />
-                    <button type="submit" name="measure" value="yes" className={buttonStyle} data-country={country.code}
-                      aria-describedby="ad-notice" aria-label={`اطلب السير الذاتية من ${country.name} عبر واتساب`}>
-                      <MessageCircle size={18} aria-hidden="true" /> اطلب السير الذاتية
-                    </button>
-                    <WhatsAppLink href={buildCountryWhatsAppUrl(country.name)}
-                      className="mx-auto flex min-h-9 w-fit items-center px-3 text-xs font-bold text-ink-800 underline underline-offset-4"
-                      aria-label={`طلب من ${country.name} دون قياس الإعلان`}>
-                      طلب دون قياس الإعلان
-                    </WhatsAppLink>
-                  </form>
-                ) : (
-                  <WhatsAppLink href={buildCountryWhatsAppUrl(country.name)} data-country={country.code}
-                    aria-label={`اطلب السير الذاتية من ${country.name} عبر واتساب`} className={buttonStyle}>
-                    <MessageCircle size={18} aria-hidden="true" /> اطلب السير الذاتية
-                  </WhatsAppLink>
-                )}
+                <CountryWhatsApp code={country.code} name={country.name} href={buildCountryWhatsAppUrl(country.name)}
+                  eligible={compact && process.env.VERCEL_ENV === "production"} className={buttonStyle} />
               </div>
             </article>
           ))}

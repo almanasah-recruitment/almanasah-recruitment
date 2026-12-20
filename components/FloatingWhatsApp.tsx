@@ -1,8 +1,27 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { contact } from "@/lib/data";
 
 export default function FloatingWhatsApp() {
+  const path = usePathname();
+  const [cardsVisible, setCardsVisible] = useState(path === "/countries");
+
+  useEffect(() => {
+    const section = document.getElementById("available-countries");
+    if (!section || !("IntersectionObserver" in window)) {
+      setCardsVisible(Boolean(section));
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setCardsVisible(entry.isIntersecting));
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [path]);
+
+  if (cardsVisible) return null;
   return (
     <WhatsAppLink
       href={`https://wa.me/${contact.whatsapp}`}

@@ -138,49 +138,40 @@ export function CountriesSection({ compact = false }: { compact?: boolean }) {
   };
 
   return (
-    <MotionSection {...reveal} className={compact ? "py-10 surface-light" : "section-pad surface-light"}>
+    <section id="available-countries" aria-label="الدول المتاحة" className={compact ? "surface-light pb-9 pt-4 md:py-10" : "section-pad surface-light"}>
       <Container>
-        {!compact ? (
-          <SectionHeading
-            eyebrow="دول الاستقدام"
-            title="خيارات متعددة وسير ذاتية بعناية"
-            body="من الدول المصدرة للعمالة المنزلية المصرح بها من قبل وزارة الموارد البشرية والتنمية الاجتماعية."
-          />
-        ) : null}
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-          {countries.map((country) => (
-            <div
-              key={country.en}
-              className="group overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.68] shadow-soft transition duration-300 hover:-translate-y-1 hover:border-gold-200/50 hover:shadow-gold"
-            >
-              <div className="relative h-60 overflow-hidden bg-gradient-to-br from-ink-950 via-ink-850 to-ink-800">
-                <img
-                  src={country.flag}
-                  alt={`علم ${country.name}`}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/18 via-transparent to-white/8" />
+        {!compact && (
+          <SectionHeading eyebrow="دول الاستقدام" title="السير الذاتية المتاحة"
+            body="اختر الدولة لطلب السير الذاتية عبر واتساب." />
+        )}
+        <div className={`mx-auto grid max-w-6xl gap-3 md:grid-cols-3 md:gap-5 ${compact ? "" : "mt-8"}`}>
+          {countries.map(country => (
+            <article key={country.code} className="grid grid-cols-[27%_1fr] items-center overflow-hidden rounded-2xl border border-ink-950/10 bg-white shadow-sm md:flex md:flex-col md:rounded-3xl md:shadow-soft">
+              <div className="flex flex-col items-center gap-1.5 ps-2 md:w-full md:gap-0 md:ps-0">
+                <img src={country.flag} alt={`علم ${country.name}`} width="640" height="400"
+                  className="aspect-[1.85] w-full max-w-[6.5rem] rounded-md object-cover object-left shadow-sm md:max-w-none md:rounded-none" />
+                <span className="text-[10px] font-extrabold uppercase text-ink-800 md:hidden" lang="en">{country.en}</span>
               </div>
-              <div className="p-7 text-center">
-                <h3 className="arabic-heading text-2xl font-black text-white md:text-[1.75rem]">{country.name}</h3>
-                <p className="mt-3 text-sm font-black uppercase tracking-normal text-gold-100">{country.en}</p>
-                <div className="mx-auto mt-4 grid max-w-xs gap-2 text-base leading-8 text-white/62">
-                  <p>مدة الوصول: {country.duration}</p>
-                  <p>التعاقد والدفع عن طريق مساند</p>
-                </div>
+              <div className="flex w-full flex-col items-center px-2 py-3 text-center md:flex-1 md:px-4 md:py-6">
+                <h3 className="arabic-heading text-xl font-black text-ink-950 md:text-3xl">{country.name}</h3>
+                <span className="mt-1 hidden text-xs font-black uppercase tracking-wide text-ink-800 md:block" lang="en">{country.en}</span>
+                <p className="mt-0.5 text-xs font-bold leading-6 text-ink-900 md:mt-3 md:text-base">مدة الوصول {country.duration}</p>
+                <p className="hidden text-sm leading-7 text-ink-800 md:block">التعاقد والدفع عن طريق مساند</p>
                 <WhatsAppLink
                   href={buildCountryWhatsAppUrl(country.name)}
-                  className="mt-7 inline-flex rounded-full bg-gold-200 px-6 py-3 text-sm font-black text-ink-950 transition hover:bg-white"
+                  aria-label={`اطلب السير الذاتية من ${country.name} عبر واتساب`}
+                  data-country={country.code}
+                  className="mt-2 inline-flex min-h-11 w-full max-w-[17rem] items-center justify-center gap-2 rounded-full bg-gold-200 px-2 text-sm font-black text-ink-950 transition hover:bg-gold-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:mt-5 md:min-h-12 md:text-base"
                 >
-                  اطلب الآن
+                  <MessageCircle size={18} aria-hidden="true" /> اطلب السير الذاتية
                 </WhatsAppLink>
               </div>
-            </div>
+            </article>
           ))}
         </div>
+        <p className="mt-4 text-center text-sm font-semibold text-ink-800 md:hidden">التعاقد والدفع عن طريق مساند</p>
       </Container>
-    </MotionSection>
+    </section>
   );
 }
 

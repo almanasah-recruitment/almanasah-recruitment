@@ -29,11 +29,11 @@ export default function Navbar() {
           <img
             src="/header-logo-desktop.png"
             alt="شركة المنصة الذهبية للاستقدام"
-            className="hidden h-auto max-h-20 w-80 object-contain md:block lg:w-[24rem] xl:w-[28rem]"
+            className="hidden h-auto max-h-20 w-80 object-contain md:block xl:w-[23rem] 2xl:w-[28rem]"
           />
         </Link>
 
-        <div className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex">
+        <div className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex">
           {navLinks.map((link) => (
             <div key={link.href} className="group relative">
               <Link
@@ -60,7 +60,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="hidden shrink-0 items-center gap-3 lg:flex">
+        <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <WhatsAppLink
             href={`https://wa.me/${contact.whatsapp}`}
             className="whatsapp-main inline-flex h-12 items-center gap-2 rounded-full bg-white px-5 text-sm font-black text-ink-950 transition hover:bg-gold-100"
@@ -73,7 +73,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="nav-icon grid h-12 w-12 place-items-center rounded-full border border-white/20 text-white lg:hidden"
+          className="nav-icon grid h-12 w-12 place-items-center rounded-full border border-white/20 text-white xl:hidden"
           aria-label="فتح القائمة"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -81,7 +81,7 @@ export default function Navbar() {
       </nav>
 
       {open ? (
-        <div className="border-t border-ink-950/10 bg-white/96 px-5 py-5 shadow-soft lg:hidden">
+        <div className="border-t border-ink-950/10 bg-white/96 px-5 py-5 shadow-soft xl:hidden">
           <div className="mx-auto grid max-w-7xl gap-2">
             {navLinks.map((link) => (
               <div key={link.href}>

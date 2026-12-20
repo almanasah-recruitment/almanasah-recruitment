@@ -38,9 +38,33 @@ export const heroSlides = [
   }
 ];
 
+export const countries = [
+  {
+    code: "ph",
+    name: "الفلبين",
+    en: "Philippines",
+    duration: "45 يوم",
+    flag: "https://flagcdn.com/w640/ph.png"
+  },
+  {
+    code: "et",
+    name: "إثيوبيا",
+    en: "Ethiopia",
+    duration: "30 يوم",
+    flag: "https://flagcdn.com/w640/et.png"
+  },
+  {
+    code: "bd",
+    name: "بنغلاديش",
+    en: "Bangladesh",
+    duration: "40 يوم",
+    flag: "https://flagcdn.com/w640/bd.png"
+  },
+] as const;
+
 export const stats = [
   { value: "10+", label: "أعوام خبرة" },
-  { value: "6", label: "دول استقدام" },
+  { value: String(countries.length), label: "دول استقدام" },
   { value: "24/7", label: "دعم ومتابعة" },
   { value: "24", label: "ضمان وتأمين" }
 ];
@@ -163,45 +187,6 @@ export const recruitmentRequirements = [
 export const policyDocuments = [
   { title: "حقوق وواجبات صاحب العمل", href: "/docs/employer-rights.pdf" },
   { title: "حقوق وواجبات العمالة المنزلية", href: "/docs/worker-rights.pdf" }
-];
-
-export const countries = [
-  {
-    name: "الفلبين",
-    en: "Philippines",
-    duration: "45 يوم",
-    flag: "https://flagcdn.com/w640/ph.png"
-  },
-  {
-    name: "إثيوبيا",
-    en: "Ethiopia",
-    duration: "30 يوم",
-    flag: "https://flagcdn.com/w640/et.png"
-  },
-  {
-    name: "أوغندا",
-    en: "Uganda",
-    duration: "35 يوم",
-    flag: "https://flagcdn.com/w640/ug.png"
-  },
-  {
-    name: "كينيا",
-    en: "Kenya",
-    duration: "30 يوم",
-    flag: "https://flagcdn.com/w640/ke.png"
-  },
-  {
-    name: "بنغلاديش",
-    en: "Bangladesh",
-    duration: "40 يوم",
-    flag: "https://flagcdn.com/w640/bd.png"
-  },
-  {
-    name: "تنزانيا",
-    en: "Tanzania",
-    duration: "45 يوم",
-    flag: "https://flagcdn.com/w640/tz.png"
-  }
 ];
 
 export const testimonials = [

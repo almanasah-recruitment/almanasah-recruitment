@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { MessageCircle } from "lucide-react";
-import { contact, requestPageContent } from "@/lib/data";
+import { contact, countries, requestPageContent } from "@/lib/data";
 import { openWhatsAppWithConversion } from "@/lib/whatsappConversion";
 
 type RequestType = keyof typeof requestPageContent;
@@ -15,7 +15,7 @@ type Field = {
 
 const fieldSets: Record<RequestType, Field[]> = {
   recruitment: [
-    { name: "nationality", label: "الجنسية", type: "select", options: ["كينيا", "أوغندا", "الفلبين", "إثيوبيا", "بنغلاديش"] },
+    { name: "nationality", label: "الجنسية", type: "select", options: countries.map(country => country.name) },
     { name: "religion", label: "ديانة العاملة", type: "select", options: ["مسلمة", "غير مسلمة", "لا يهم"] },
     { name: "age", label: "العمر", type: "select", options: ["21 - 30", "31 - 40", "41 - 50"] },
     { name: "experience", label: "الخبرة", type: "select", options: ["خبرة داخل المملكة", "خبرة خارج المملكة", "بدون خبرة"] },
@@ -24,7 +24,7 @@ const fieldSets: Record<RequestType, Field[]> = {
   ],
   transfer: [
     { name: "workerType", label: "المهنة", type: "select", options: ["عاملة منزلية", "سائق خاص", "عامل منزلي"] },
-    { name: "nationality", label: "الجنسية", type: "select", options: ["كينيا", "أوغندا", "الفلبين", "إثيوبيا", "بنغلاديش", "أخرى"] },
+    { name: "nationality", label: "الجنسية", type: "select", options: countries.map(country => country.name) },
     { name: "currentCity", label: "مدينة التواجد", type: "text" },
     { name: "name", label: "الاسم", type: "text" },
     { name: "phone", label: "رقم الجوال", type: "text" }

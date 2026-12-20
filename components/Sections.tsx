@@ -134,6 +134,8 @@ export function StepsTimeline() {
 export function CountriesSection({
   compact = false, adLanding = false
 }: { compact?: boolean; adLanding?: boolean }) {
+  const measured = adLanding && compact && process.env.VERCEL_ENV === "production";
+  const buttonStyle = "mt-2 inline-flex min-h-11 w-full max-w-[17rem] items-center justify-center gap-2 rounded-full bg-gold-200 px-2 text-sm font-black text-ink-950 transition hover:-translate-y-0.5 hover:bg-gold-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:mt-5 md:min-h-12 md:text-base";
   const buildCountryWhatsAppUrl = (countryName: string) => {
     const message = adLanding
       ? `السلام عليكم، أرغب في الاطلاع على السير الذاتية المتاحة للاستقدام من ${countryName}.`
@@ -148,6 +150,11 @@ export function CountriesSection({
           <SectionHeading eyebrow="دول الاستقدام" title="السير الذاتية المتاحة"
             body="اختر الدولة لطلب السير الذاتية عبر واتساب." />
         )}
+        {measured && (
+          <p id="ad-notice" className="mx-auto mb-3 max-w-3xl text-center text-xs leading-6 text-ink-900 md:text-sm">
+            باختيار «اطلب السير الذاتية» توافق على استخدام رقم الطلب لقياس وصول رسالتك عبر Google Ads.
+          </p>
+        )}
         <div className={`mx-auto grid max-w-6xl gap-3 md:grid-cols-3 md:gap-5 ${compact ? "" : "mt-8"}`}>
           {countries.map(country => (
             <article key={country.code} className="grid grid-cols-[27%_1fr] items-center overflow-hidden rounded-2xl border border-ink-950/10 bg-white shadow-sm md:flex md:flex-col md:rounded-3xl md:shadow-soft">
@@ -156,19 +163,30 @@ export function CountriesSection({
                   className="aspect-[1.85] w-full max-w-[6.5rem] rounded-md object-cover object-left shadow-sm md:max-w-none md:rounded-none" />
                 <span className="text-[10px] font-extrabold uppercase text-ink-800 md:hidden" lang="en">{country.en}</span>
               </div>
-              <div className="flex w-full flex-col items-center px-2 py-3 text-center md:flex-1 md:px-4 md:py-6">
+              <div className="flex w-full flex-col items-center px-2 py-2 text-center md:flex-1 md:px-4 md:py-6">
                 <h3 className="arabic-heading text-xl font-black text-ink-950 md:text-3xl">{country.name}</h3>
                 <span className="mt-1 hidden text-xs font-black uppercase tracking-wide text-ink-800 md:block" lang="en">{country.en}</span>
                 <p className="mt-0.5 text-xs font-bold leading-6 text-ink-900 md:mt-3 md:text-base">مدة الوصول {country.duration}</p>
                 <p className="hidden text-sm leading-7 text-ink-800 md:block">التعاقد والدفع عن طريق مساند</p>
-                <WhatsAppLink
-                  href={buildCountryWhatsAppUrl(country.name)}
-                  aria-label={`اطلب السير الذاتية من ${country.name} عبر واتساب`}
-                  data-country={country.code}
-                  className="mt-2 inline-flex min-h-11 w-full max-w-[17rem] items-center justify-center gap-2 rounded-full bg-gold-200 px-2 text-sm font-black text-ink-950 transition hover:bg-gold-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:mt-5 md:min-h-12 md:text-base"
-                >
-                  <MessageCircle size={18} aria-hidden="true" /> اطلب السير الذاتية
-                </WhatsAppLink>
+                {measured ? (
+                  <form method="post" action="/api/country-order" target="_blank" rel="noopener" className="w-full">
+                    <input type="hidden" name="country" value={country.code} />
+                    <button type="submit" name="measure" value="yes" className={buttonStyle} data-country={country.code}
+                      aria-describedby="ad-notice" aria-label={`اطلب السير الذاتية من ${country.name} عبر واتساب`}>
+                      <MessageCircle size={18} aria-hidden="true" /> اطلب السير الذاتية
+                    </button>
+                    <WhatsAppLink href={buildCountryWhatsAppUrl(country.name)}
+                      className="mx-auto flex min-h-9 w-fit items-center px-3 text-xs font-bold text-ink-800 underline underline-offset-4"
+                      aria-label={`طلب من ${country.name} دون قياس الإعلان`}>
+                      طلب دون قياس الإعلان
+                    </WhatsAppLink>
+                  </form>
+                ) : (
+                  <WhatsAppLink href={buildCountryWhatsAppUrl(country.name)} data-country={country.code}
+                    aria-label={`اطلب السير الذاتية من ${country.name} عبر واتساب`} className={buttonStyle}>
+                    <MessageCircle size={18} aria-hidden="true" /> اطلب السير الذاتية
+                  </WhatsAppLink>
+                )}
               </div>
             </article>
           ))}

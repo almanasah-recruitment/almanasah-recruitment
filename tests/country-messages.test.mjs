@@ -8,8 +8,29 @@ async function links(path) {
   const response = await fetch(origin+path, {redirect:"error"});
   assert.equal(response.status,200);
   const html = await response.text();
-  return Array.from(html.matchAll(/<a\b[^>]*href="(https:\/\/wa\.me\/[^"]+)"[^>]*>/g),
+  if (html.includes('action="/api/country-order"')) {
+    assert.match(path,/^\/countries\?(gclid=|wbraid=|gbraid=|utm_source=google&utm_medium=cpc)/);
+    const forms = Array.from(html.matchAll(/<form [^>]*action="\/api\/country-order"[^>]*>(.*?)<\/form>/gs), ([,body])=>body);
+    assert.equal(forms.length,3);
+    for(const [index,body] of forms.entries()){
+      const code=Object.keys(countries)[index];
+      assert.ok(body.includes('value="'+code+'"')&&body.includes('data-country="'+code+'"'));
+      assert.ok(body.includes('name="measure"')&&body.includes('value="yes"'));
+      assert.ok(body.includes('طلب دون قياس الإعلان'));
+    }
+  }
+  const parsed = Array.from(html.matchAll(/<a\b[^>]*href="(https:\/\/wa\.me\/[^"]+)"[^>]*>/g),
     ([tag,href]) => ({code:tag.match(/data-country="(\w+)"/)?.[1],url:new URL(href.replaceAll("&amp;","&"))}));
+  if(html.includes('action="/api/country-order"')){
+    const forms=Array.from(html.matchAll(/<form [^>]*action="\/api\/country-order"[^>]*>(.*?)<\/form>/gs), ([,body])=>body);
+    for (const form of forms) {
+      const code=form.match(/data-country="(\w+)"/)[1];
+      const found=parsed.find(a=>form.includes('href="'+a.url.href+'"'));
+      assert.ok(found);
+      found.code=code;
+    }
+  }
+  return parsed;
 }
 
 test("only Google ad landings use the three natural WhatsApp messages", async () => {

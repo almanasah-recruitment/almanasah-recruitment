@@ -134,8 +134,6 @@ export function StepsTimeline() {
 export function CountriesSection({
   compact = false, adLanding = false
 }: { compact?: boolean; adLanding?: boolean }) {
-  // An ad enquiry is counted only after an inbound message, never on this click.
-  const CountryLink = adLanding ? "a" : WhatsAppLink;
   const buildCountryWhatsAppUrl = (countryName: string) => {
     const message = adLanding
       ? `السلام عليكم، أرغب في الاطلاع على السير الذاتية المتاحة للاستقدام من ${countryName}.`
@@ -163,17 +161,14 @@ export function CountriesSection({
                 <span className="mt-1 hidden text-xs font-black uppercase tracking-wide text-ink-800 md:block" lang="en">{country.en}</span>
                 <p className="mt-0.5 text-xs font-bold leading-6 text-ink-900 md:mt-3 md:text-base">مدة الوصول {country.duration}</p>
                 <p className="hidden text-sm leading-7 text-ink-800 md:block">التعاقد والدفع عن طريق مساند</p>
-                <CountryLink
+                <WhatsAppLink
                   href={buildCountryWhatsAppUrl(country.name)}
                   aria-label={`اطلب السير الذاتية من ${country.name} عبر واتساب`}
                   data-country={country.code}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  referrerPolicy="no-referrer"
                   className="mt-2 inline-flex min-h-11 w-full max-w-[17rem] items-center justify-center gap-2 rounded-full bg-gold-200 px-2 text-sm font-black text-ink-950 transition hover:bg-gold-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:mt-5 md:min-h-12 md:text-base"
                 >
                   <MessageCircle size={18} aria-hidden="true" /> اطلب السير الذاتية
-                </CountryLink>
+                </WhatsAppLink>
               </div>
             </article>
           ))}

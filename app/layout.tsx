@@ -35,38 +35,30 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Keep review clicks out of the live advertising accounts.
-  const preview = process.env.VERCEL_ENV === "preview";
+  const container = process.env.NEXT_PUBLIC_GTM_CONTAINER_ID ?? "";
+  const loadContainer = process.env.VERCEL_ENV === "production" && /^GTM-[A-Z0-9]+$/.test(container);
   return (
     <html lang="ar" dir="rtl" className={cairo.variable}>
       <head>
-        {!preview && <Script id="google-tag-manager" strategy="beforeInteractive">
+        {loadContainer && <Script id="google-tag-manager" strategy="beforeInteractive">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
             j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-NSR8FVTJ');
+            })(window,document,'script','dataLayer','${container}');
           `}
         </Script>}
       </head>
       <body>
-        {!preview && <noscript>
+        {loadContainer && <noscript>
           <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-NSR8FVTJ"
+            src={`https://www.googletagmanager.com/ns.html?id=${container}`}
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>}
-        {!preview && <Script async src="https://www.googletagmanager.com/gtag/js?id=AW-979152763" strategy="afterInteractive" />}
-        {!preview && <Script id="google-ads-conversion-tag" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'AW-979152763');
-          `}
-        </Script>}
         {children}
       </body>
     </html>

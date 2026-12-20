@@ -1,10 +1,9 @@
-import MeasurementPrivacy from "@/components/MeasurementPrivacy";
 import Link from "next/link";
 import { Facebook, Instagram, Linkedin, MessageCircle, Twitter } from "lucide-react";
 import { contact, navLinks } from "@/lib/data";
 import { Container } from "@/components/ui";
 
-export default function Footer({countryPage, production}: {countryPage:boolean; production:boolean}) {
+export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-gradient-to-b from-ink-900 to-ink-950 py-12">
       <Container>
@@ -49,7 +48,6 @@ export default function Footer({countryPage, production}: {countryPage:boolean; 
             </div>
           </div>
         </div>
-        <MeasurementPrivacy countryPage={countryPage} production={production} />
         <div className="mt-10 border-t border-white/10 pt-6 text-center text-sm font-bold text-white/46">
           جميع الحقوق محفوظة شركة المنصة © 2026
         </div>

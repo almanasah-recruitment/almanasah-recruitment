@@ -8,7 +8,8 @@ test('Three direct country links with no message tracking or reference',async()=
     assert.equal(response.status,200);
     const html=await response.text();
     assert.doesNotMatch(html,/country-order|رقم الطلب|طلب دون قياس الإعلان|mnsa-country-refs|WATI/);
-    assert.match(html,/<footer[^>]*>.*id="privacy".*id="ad-notice".*<\/footer>/s);
+    assert.match(html,/<footer[^>]*>.*جميع الحقوق محفوظة.*<\/footer>/s);
+    assert.doesNotMatch(html,/id="privacy"|id="ad-notice"|mnsa-choice|الخصوصية وقياس الإعلانات|السماح بالقياس|بدون قياس|هل تسمح بقياس/);
     const cards=[...html.matchAll(/<article\b[^>]*>(.*?)<\/article>/gs)].filter(m=>m[1].includes('data-country='));
     assert.equal(cards.length,3);
     for(const [i,code] of Object.keys(names).entries()){

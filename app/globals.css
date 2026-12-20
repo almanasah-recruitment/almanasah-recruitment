@@ -186,8 +186,3 @@ h3 {
 .surface-light .text-gold-200 {
   color: #b87536 !important;
 }
-
-/* Leave room for the first-visit footer on short mobile screens. */
-html:has(.mnsa-choice) { scroll-padding-bottom: 7rem; }
-body:has(.mnsa-choice) a[aria-label="تواصل عبر واتساب"].fixed { bottom: 7rem; }
-body:has(#privacy[data-visible="true"]) a[aria-label="تواصل عبر واتساب"].fixed { display: none; }

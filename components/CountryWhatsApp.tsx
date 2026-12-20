@@ -2,7 +2,7 @@
 
 import type { MouseEvent } from "react";
 import { MessageCircle } from "lucide-react";
-import { readChoice } from "@/lib/clickConsent";
+import { trackCountryClick } from "@/lib/trackCountryClick";
 import type { countries } from "@/lib/data";
 
 type Props = {
@@ -17,10 +17,9 @@ export default function CountryWhatsApp({code, name, href, className, eligible}:
   function record(event: MouseEvent<HTMLAnchorElement>) {
     if (!eligible || !event.isTrusted || event.defaultPrevented ||
         !/^\/countries\/?$/.test(window.location.pathname) || !["ph","et","bd"].includes(code) ||
-        !event.currentTarget.href.startsWith("https://wa.me/966558811538?") || readChoice()!=="yes") return;
+        !event.currentTarget.href.startsWith("https://wa.me/966558811538?")) return;
     try {
-      const browser = window as Window & {dataLayer?: unknown[]};
-      (browser.dataLayer ??= []).push({ event:"mnsa_country_whatsapp_click", country_code:code });
+      trackCountryClick(code);
     } catch { /* A blocked tag must never interrupt WhatsApp navigation. */ }
   }
   return (

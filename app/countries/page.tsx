@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function CountriesPage() {
   return (
-    <PageShell countryPage>
+    <PageShell>
       <section className="relative bg-gradient-to-b from-ink-900 to-ink-950 pb-6 pt-32 text-center md:pb-10 md:pt-40">
         <div className="absolute inset-0 bg-gold-radial" />
         <div className="relative px-4">

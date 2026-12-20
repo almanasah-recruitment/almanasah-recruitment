@@ -135,7 +135,7 @@ export function StepsTimeline() {
 export function CountriesSection({ compact = false }: { compact?: boolean }) {
   const buttonStyle = "mt-2 inline-flex min-h-11 w-full max-w-[17rem] items-center justify-center gap-2 rounded-full bg-gold-200 px-2 text-sm font-black text-ink-950 transition hover:-translate-y-0.5 hover:bg-gold-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:mt-5 md:min-h-12 md:text-base";
   const buildCountryWhatsAppUrl = (countryName: string) => {
-    const message = `مرحبًا، أريد طلب استقدام\nالجنسية: ${countryName}`;
+    const message = `السلام عليكم، أرغب في الاطلاع على السير الذاتية المتاحة للاستقدام من ${countryName}.`;
     return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
   };
 

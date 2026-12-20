@@ -18,7 +18,7 @@ test('Three direct country links with no message tracking or reference',async()=
       assert.ok(body.includes('data-country="'+code+'"'));
       const u=new URL(body.match(/href="([^"]+)"/)[1]);
       assert.equal(u.origin+u.pathname,'https://wa.me/966558811538');
-      assert.deepEqual([...u.searchParams],[['text','مرحبًا، أريد طلب استقدام\nالجنسية: '+names[code]]]);
+      assert.deepEqual([...u.searchParams],[['text',`السلام عليكم، أرغب في الاطلاع على السير الذاتية المتاحة للاستقدام من ${names[code]}.`]]);
     }
   }
 });

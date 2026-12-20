@@ -34,10 +34,12 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Keep review clicks out of the live advertising accounts.
+  const preview = process.env.VERCEL_ENV === "preview";
   return (
     <html lang="ar" dir="rtl" className={cairo.variable}>
       <head>
-        <Script id="google-tag-manager" strategy="beforeInteractive">
+        {!preview && <Script id="google-tag-manager" strategy="beforeInteractive">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -45,26 +47,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
             })(window,document,'script','dataLayer','GTM-NSR8FVTJ');
           `}
-        </Script>
+        </Script>}
       </head>
       <body>
-        <noscript>
+        {!preview && <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-NSR8FVTJ"
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
           />
-        </noscript>
-        <Script async src="https://www.googletagmanager.com/gtag/js?id=AW-979152763" strategy="afterInteractive" />
-        <Script id="google-ads-conversion-tag" strategy="afterInteractive">
+        </noscript>}
+        {!preview && <Script async src="https://www.googletagmanager.com/gtag/js?id=AW-979152763" strategy="afterInteractive" />}
+        {!preview && <Script id="google-ads-conversion-tag" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'AW-979152763');
           `}
-        </Script>
+        </Script>}
         {children}
       </body>
     </html>

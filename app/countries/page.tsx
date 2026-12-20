@@ -22,8 +22,9 @@ function fromGoogleAds(params: SearchParams) {
 }
 
 export default function CountriesPage({ searchParams }: { searchParams: SearchParams }) {
+  const adLanding = fromGoogleAds(searchParams);
   return (
-    <PageShell>
+    <PageShell adLanding={adLanding}>
       <section className="relative bg-gradient-to-b from-ink-900 to-ink-950 pb-6 pt-32 text-center md:pb-10 md:pt-40">
         <div className="absolute inset-0 bg-gold-radial" />
         <div className="relative px-4">
@@ -31,7 +32,7 @@ export default function CountriesPage({ searchParams }: { searchParams: SearchPa
           <p className="mt-3 text-sm font-semibold text-gold-100 sm:text-lg">اختر الدولة لطلب السير الذاتية المتاحة عبر واتساب</p>
         </div>
       </section>
-      <CountriesSection compact adLanding={fromGoogleAds(searchParams)} />
+      <CountriesSection compact adLanding={adLanding} />
       <ContactCTA />
     </PageShell>
   );

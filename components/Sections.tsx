@@ -150,11 +150,6 @@ export function CountriesSection({
           <SectionHeading eyebrow="دول الاستقدام" title="السير الذاتية المتاحة"
             body="اختر الدولة لطلب السير الذاتية عبر واتساب." />
         )}
-        {measured && (
-          <p id="ad-notice" className="mx-auto mb-3 max-w-3xl text-center text-xs leading-6 text-ink-900 md:text-sm">
-            باختيار «اطلب السير الذاتية» توافق على استخدام رقم الطلب لقياس وصول رسالتك عبر Google Ads.
-          </p>
-        )}
         <div className={`mx-auto grid max-w-6xl gap-3 md:grid-cols-3 md:gap-5 ${compact ? "" : "mt-8"}`}>
           {countries.map(country => (
             <article key={country.code} className="grid grid-cols-[27%_1fr] items-center overflow-hidden rounded-2xl border border-ink-950/10 bg-white shadow-sm md:flex md:flex-col md:rounded-3xl md:shadow-soft">
@@ -175,11 +170,6 @@ export function CountriesSection({
                       aria-describedby="ad-notice" aria-label={`اطلب السير الذاتية من ${country.name} عبر واتساب`}>
                       <MessageCircle size={18} aria-hidden="true" /> اطلب السير الذاتية
                     </button>
-                    <WhatsAppLink href={buildCountryWhatsAppUrl(country.name)}
-                      className="mx-auto flex min-h-9 w-fit items-center px-3 text-xs font-bold text-ink-800 underline underline-offset-4"
-                      aria-label={`طلب من ${country.name} دون قياس الإعلان`}>
-                      طلب دون قياس الإعلان
-                    </WhatsAppLink>
                   </form>
                 ) : (
                   <WhatsAppLink href={buildCountryWhatsAppUrl(country.name)} data-country={country.code}

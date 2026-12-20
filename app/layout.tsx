@@ -35,8 +35,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Keep review clicks out of the live advertising accounts.
-  const container = process.env.NEXT_PUBLIC_GTM_CONTAINER_ID ?? "";
-  const loadContainer = process.env.VERCEL_ENV === "production" && /^GTM-[A-Z0-9]+$/.test(container);
+  const container = "GTM-KW4422VB";
+  const loadContainer = process.env.VERCEL_ENV === "production";
   return (
     <html lang="ar" dir="rtl" className={cairo.variable}>
       <head>
